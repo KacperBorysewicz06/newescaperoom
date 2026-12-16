@@ -9,10 +9,10 @@
 
 <form method="post" action="">
   <label for="Team naam">Team name:</label><br>
-  <input type="text" name="teamnaam" value="John"><br>
+  <input type="text" name="teamnaam" value="TheWinners"><br>
 
   <label for="Leider">Leider's name:</label><br>
-  <input type="text" name="leider" value="Doe"><br><br>
+  <input type="text" name="leider" value="ProGamer"><br><br>
 
   <input type="submit" name="verzenden" value="Opslaan">
 </form> 
@@ -26,8 +26,8 @@ include ("connectdb.php");
 try {
 
 if(isset($_POST['verzenden'])) {
-  $teamname = filter_input(INPUT_POST, "teamnaam", FILTER_SANITIZE_STRING);
-  $leaders = filter_input(INPUT_POST, "leider", FILTER_SANITIZE_STRING);
+  $teamname = filter_input(INPUT_POST, "teamname", FILTER_SANITIZE_STRING);
+  $leaders = filter_input(INPUT_POST, "leaders", FILTER_SANITIZE_STRING);
 
   $verzenden = filter_input(INPUT_POST, "verzenden", FILTER_SANITIZE_NUMBER_FLOAT, 
   FILTER_FLAG_ALLOW_FRACTION);
