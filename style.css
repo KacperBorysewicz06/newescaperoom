@@ -1,0 +1,42 @@
+.homescreen{
+    background-color: rgb(85, 85, 85);
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url(images/indexbg.png);
+}
+
+#Title {
+    display: flex;
+    justify-content: center;
+    font-size: x-large;
+    font-family: monospace;
+    text-shadow: 2px 2px rgb(121, 0, 0);
+    background-color: brown;
+}
+
+/* login screen alighnment */
+#LoginData{
+    width: 75vh; height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content:space-around;
+    align-items: center;
+    margin-left: 65vh;
+}
+
+.textbox{
+    display: flex;
+    justify-content: center;
+    width: 175px; height: 55px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+/*level screen alignment*/
+
+#levelbackground{
+    background-image: url(images/levelbg.png);
+}
+
+.room1{
+    background-color: aqua;
+}

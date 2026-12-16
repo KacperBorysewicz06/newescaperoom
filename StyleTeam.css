@@ -1,0 +1,43 @@
+*{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background-color: rgb(white 255, 255, 255);
+}
+
+.GP {
+    display: flex;
+}
+
+/* Group team 1. will later be join groups */
+.GroupDiv, #Team1, #Team2{
+    background-color: rgba(192, 0, 0, 0.774);
+}
+
+.GroupDiv{
+    height: 90vh; width: 100vh;
+    display: flex;
+}
+
+#Team1{
+    height: 150px; width: 150px;
+}
+
+#Team2{
+    height: 150px; width: 150px;
+}
+/* Niet allebij de classes zijn niet het zelfde om de meest efficient manier */
+/* Group team 2. Will later be create groups */
+.GroupDiv2, #Team3, #Team4{
+    background-color: rgba(42, 0, 192, 0.774);
+}
+
+.GroupDiv2{
+    height: 90vh; width: 100vh;
+    display: flex;
+}
+
+#Team3, #team4{
+    height: 150px; width: 150px;
+}
