@@ -1,43 +1,25 @@
-*{
-    font-family: Arial, Helvetica, sans-serif;
+body { 
+    font-family: sans-serif; 
+    margin: 40px; 
 }
-
-body{
-    background-color: rgb(white 255, 255, 255);
+table { 
+    border-collapse: collapse; 
+    width: 400px; 
+    margin-bottom: 15px; 
 }
-
-.GP {
-    display: flex;
+th { 
+    background-color: #e6f592; 
 }
-
-/* Group team 1. will later be join groups */
-.GroupDiv, #Team1, #Team2{
-    background-color: rgba(192, 0, 0, 0.774);
+th, td { 
+    border: 1px solid #ccc; 
+    padding: 8px; 
+    text-align: left; 
 }
-
-.GroupDiv{
-    height: 90vh; width: 100vh;
-    display: flex;
+input { 
+    width: 90%; 
+    padding: 5px; 
 }
-
-#Team1{
-    height: 150px; width: 150px;
-}
-
-#Team2{
-    height: 150px; width: 150px;
-}
-/* Niet allebij de classes zijn niet het zelfde om de meest efficient manier */
-/* Group team 2. Will later be create groups */
-.GroupDiv2, #Team3, #Team4{
-    background-color: rgba(42, 0, 192, 0.774);
-}
-
-.GroupDiv2{
-    height: 90vh; width: 100vh;
-    display: flex;
-}
-
-#Team3, #team4{
-    height: 150px; width: 150px;
+.msg { 
+    color: green; 
+    font-weight: bold; 
 }
