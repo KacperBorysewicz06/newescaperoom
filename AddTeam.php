@@ -16,6 +16,7 @@
 
   <input type="submit" name="verzenden" value="Opslaan">
 </form> 
+  <p><a href="joinTeam.php">see teams</a></p>
 
 </body>
 </html>
