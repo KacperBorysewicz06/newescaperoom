@@ -9,14 +9,14 @@
 
 <form method="post" action="">
   <label for="Team naam">Team name:</label><br>
-  <input type="text" name="teamnaam" value="TheWinners"><br>
+  <input type="text" name="teamname" value="TheWinners"><br>
 
   <label for="Leider">Leider's name:</label><br>
-  <input type="text" name="leider" value="ProGamer"><br><br>
+  <input type="text" name="leaders" value="ProGamer"><br><br>
 
   <input type="submit" name="verzenden" value="Opslaan">
 </form> 
-  <p><a href="joinTeam.php">see teams</a></p>
+  <p><a href="teamTable.php">see teams</a></p>
 
 </body>
 </html>
