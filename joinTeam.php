@@ -1,10 +1,6 @@
 <?php
 require 'connectdb.php';
 
-/*try {
-    $db = new PDO("mysql:host=localhost;dbname=escaperoom", "root");
-    $query = $db->prepare("SELECT teamname, leaders, datum FROM team");*/
-// Fetch gamers sorted by highest score first
     $query = $db->prepare("SELECT id, teamname, leaders, datum FROM team");
     $query->execute();
     $result = $query->fetchAll (PDO::FETCH_ASSOC);
