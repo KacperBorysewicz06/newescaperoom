@@ -1,27 +1,13 @@
 <?php
 require 'connectdb.php';
 
-try {
+/*try {
     $db = new PDO("mysql:host=localhost;dbname=escaperoom", "root");
-    $query = $db->prepare("SELECT teamname, leaders, datum FROM team");
+    $query = $db->prepare("SELECT teamname, leaders, datum FROM team");*/
 // Fetch gamers sorted by highest score first
     $query = $db->prepare("SELECT id, teamname, leaders, datum FROM team");
     $query->execute();
     $result = $query->fetchAll (PDO::FETCH_ASSOC);
-echo "<body>";
-    echo "<table>";
-    foreach($result as &$data) {
-        echo "<tr>";
-            echo $data["teamname"] . "";
-            echo $data["leaders"] . "";
-            echo $data["datum"] . "<br>";
-        echo "</tr>";
-        }
-    echo "</table>";
-echo "</body>";
-    } catch (PDOException $e) {
-        die ("Error!: " . $e->getMessage());
-    }
 ?>
 
 <!DOCTYPE html>
