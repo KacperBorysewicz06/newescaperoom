@@ -1,6 +1,7 @@
 <?php
 require 'connectdb.php';
 
+//code voor de update
 if (isset($_POST['verzenden'])) { // Controleer of het formulier is verzonden
 // Haal de team-ID en de nieuwe leider op uit het formulier
     $teamId = $_POST['team_id'];
@@ -34,7 +35,36 @@ if (isset($_POST['verzenden'])) { // Controleer of het formulier is verzonden
     }
 }
 
-// Haal de teams op voor we de HTML renderen en tonen in de tabel
+// code voor de delete
+if (isset($_POST['Delete'])) {
+    $deleteId = $_POST['delete_id'];
+
+    // Controleer of het team-ID geldig is
+    if (!isset($deleteId) || !is_numeric($deleteId) || $deleteId < 1) {
+        $messageDel = 'Vul een geldig team-ID in.';
+    } else {
+        try {
+            $delete = $db->prepare('DELETE FROM team WHERE id = :id');
+
+            // Bind de parameter
+            $delete->bindParam(':id', $deleteId, PDO::PARAM_INT);
+
+            if ($delete->execute()) {
+                if ($delete->rowCount() > 0) {
+                    $messageDel = 'Het team is verwijderd.';
+                } else {
+                    $messageDel = 'Geen team verwijderd. Het ID bestaat niet.';
+                }
+            } else {
+                $messageDel = 'Er is een fout opgetreden bij het verwijderen.';
+            }
+
+        } catch (PDOException $e) {
+            $messageDel = 'Er is een fout opgetreden bij het verwijderen.';
+        }
+    }
+}
+    // Haal de teams op voor we de HTML laden en tonen in de tabel
 $query = $db->prepare("SELECT id, teamname, leaders, datum FROM team");
 $query->execute();
 $result = $query->fetchAll(PDO::FETCH_ASSOC);
@@ -81,6 +111,14 @@ $result = $query->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         </tbody>
     </table>
+
+    <!-- form voor delete -->
+    <form method="post">
+        <label for="delete_id">Delete-ID:</label>
+        <input type="text" id="delete_id" name="delete_id" inputmode="numeric" required>
+
+        <button type="submit" name="Delete" value="1">Teamleider bijwerken</button>
+    </form>
 
     <p><a href="upload.php">Meer scores uploaden</a></p>
 
